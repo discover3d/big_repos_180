@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://enemies/Enemy.tscn" type="PackedScene" id=1]
+[ext_resource path="res://enemies/DummyFSM.gd" type="Script" id=2]
+[ext_resource path="res://props_itens/barrel.png" type="Texture" id=3]
+
+[sub_resource type="Shader" id=3]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+// The output color for the outline
+uniform vec4 outline_color : hint_color;
+uniform bool active = false;
+
+void fragment() {
+	vec4 screen_color = texture(SCREEN_TEXTURE, SCREEN_UV);
+	vec4 tex_color = texture(TEXTURE, UV);
+	COLOR = tex_color;
+
+	COLOR.rgb = outline_color.rgb;
+	
+	// We convert the pixel width we want for our outline in decimal texel size.
+	vec2 size = vec2(1.0) / vec2(textureSize(TEXTURE, 0));
+	
+	// We sample and offset the texture 8 times to draw an outline.
+	float alpha = tex_color.a;
+	alpha += texture(TEXTURE, UV + vec2(0.0, -size.y)).a;
+	alpha += texture(TEXTURE, UV + vec2(size.x, -size.y)).a;
+	alpha += texture(TEXTURE, UV + vec2(size.x, 0.0)).a;
+	alpha += texture(TEXTURE, UV + vec2(size.x, size.y)).a;
+	alpha += texture(TEXTURE, UV + vec2(0.0, size.y)).a;
+	alpha += texture(TEXTURE, UV + vec2(-size.x, size.y)).a;
+	alpha += texture(TEXTURE, UV + vec2(-size.x, 0.0)).a;
+	alpha += texture(TEXTURE, UV + vec2(-size.x, -size.y)).a;
+	
+	// If the summed alpha is too high, it means we're over the original texture
+	// and we don't want to draw this pixel; it's not part of the outline.
+	if (alpha > 0.0 && COLOR.a == 0.0) {
+		alpha = 1.0;
+	}else{
+		alpha = 0.0;
+	}
+	
+	// We then override the texture's color with the calculated outline.
+	if (!active || alpha <= 0.0) {
+		COLOR = tex_color;
+	}else{
+		COLOR = vec4(outline_color.rgb, min(alpha, 1.0));
+	}
+	//COLOR = vec4(1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id=4]
+resource_local_to_scene = true
+shader = SubResource( 3 )
+shader_param/outline_color = Color( 0.678431, 0.682353, 0.0705882, 1 )
+shader_param/active = false
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 3 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="CapsuleShape2D" id=2]
+radius = 6.0
+height = 10.0
+
+[node name="Dummy" instance=ExtResource( 1 )]
+mode = 1
+max_hp = 1000000
+hp = 1000000
+accerelation = 0
+max_speed = 0
+
+[node name="FiniteStateMachine" parent="." index="0"]
+script = ExtResource( 2 )
+
+[node name="AnimatedSprite" parent="." index="1"]
+material = SubResource( 4 )
+frames = SubResource( 1 )
+
+[node name="CollisionShape2D" parent="." index="2"]
+shape = SubResource( 2 )
+
+[node name="Position2D" parent="." index="6"]
+position = Vector2( 0, -11 )

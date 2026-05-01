@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfh3pfjk83ecx"]
+
+[ext_resource type="Script" uid="uid://bus3eq2kx0r5n" path="res://scripts/ui/BattleInfoMiddleUI.gd" id="1_battle_info"]
+
+[node name="BattleInfoMiddle" type="Panel"]
+offset_right = 400.0
+offset_bottom = 500.0
+script = ExtResource("1_battle_info")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "战斗信息"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="TurnInfoContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="TurnLabel" type="Label" parent="VBoxContainer/TurnInfoContainer"]
+layout_mode = 2
+text = "回合: 3"
+horizontal_alignment = 1
+
+[node name="PhaseLabel" type="Label" parent="VBoxContainer/TurnInfoContainer"]
+layout_mode = 2
+text = "阶段: 玩家回合"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="CastingContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="CastingTitle" type="Label" parent="VBoxContainer/CastingContainer"]
+layout_mode = 2
+text = "施法信息"
+horizontal_alignment = 1
+
+[node name="CastingCardLabel" type="Label" parent="VBoxContainer/CastingContainer"]
+layout_mode = 2
+text = "正在施法: 火球术"
+horizontal_alignment = 1
+
+[node name="CastingProgressBar" type="ProgressBar" parent="VBoxContainer/CastingContainer"]
+layout_mode = 2
+value = 65.0
+show_percentage = false
+
+[node name="CastingTimeLabel" type="Label" parent="VBoxContainer/CastingContainer"]
+layout_mode = 2
+text = "剩余时间: 0.7秒"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="BattleLogContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogTitle" type="Label" parent="VBoxContainer/BattleLogContainer"]
+layout_mode = 2
+text = "战斗日志"
+horizontal_alignment = 1
+
+[node name="BattleLog" type="RichTextLabel" parent="VBoxContainer/BattleLogContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=green]回合开始[/color]
+[color=blue]玩家使用打击[/color]
+[color=red]对敌人造成6点伤害[/color]
+[color=yellow]敌人生命值: 74/80[/color]
+[color=blue]敌人使用火球术[/color]
+[color=red]对玩家造成9点伤害[/color]
+[color=yellow]玩家生命值: 91/100[/color]"
+scroll_following = true
+
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ActionButtonsContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="VBoxContainer/ActionButtonsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "结束回合"
+
+[node name="ConcedeButton" type="Button" parent="VBoxContainer/ActionButtonsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "投降"

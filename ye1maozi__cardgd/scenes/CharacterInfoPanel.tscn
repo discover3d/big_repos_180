@@ -1,0 +1,155 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkqxyuqg6rcpl"]
+
+[ext_resource type="Script" uid="uid://dvuododhvjuk0" path="res://scripts/ui/CharacterInfoPanelUI.gd" id="1_character_info"]
+
+[node name="CharacterInfoPanel" type="Panel"]
+offset_right = 720.0
+offset_bottom = 200.0
+rotation = 0.00128677
+script = ExtResource("1_character_info")
+
+[node name="CharacterInfoContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CharacterInfoContainer"]
+layout_mode = 2
+
+[node name="CharacterNameLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer"]
+layout_mode = 2
+text = "角色名称"
+horizontal_alignment = 1
+
+[node name="HSeparator1" type="HSeparator" parent="CharacterInfoContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BasicStatsContainer" type="VBoxContainer" parent="CharacterInfoContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HealthContainer" type="VBoxContainer" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer/HealthContainer"]
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer/HealthContainer"]
+layout_mode = 2
+text = "生命值: 100/100"
+horizontal_alignment = 1
+
+[node name="EnergyContainer" type="VBoxContainer" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+
+[node name="EnergyBar" type="ProgressBar" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer/EnergyContainer"]
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer/EnergyContainer"]
+layout_mode = 2
+text = "能量: 10/10"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+
+[node name="AttackLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "攻击: 10"
+
+[node name="DefenseLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "防御: 5"
+
+[node name="ArmorLabel" type="Label" parent="CharacterInfoContainer/VBoxContainer/BasicStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "护甲: 0"
+
+[node name="DeckInfoContainer" type="VBoxContainer" parent="CharacterInfoContainer"]
+layout_mode = 2
+
+[node name="DeckInfoTitle" type="Label" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+text = "牌堆信息"
+horizontal_alignment = 1
+
+[node name="DeckStatsContainer" type="HBoxContainer" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+
+[node name="DrawPileLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer/DeckStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "抽牌堆: 15"
+
+[node name="HandLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer/DeckStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "手牌: 4"
+
+[node name="DiscardLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer/DeckStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "弃牌堆: 8"
+
+[node name="ConsumedLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer/DeckStatsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "消耗: 2"
+
+[node name="TimersTitle" type="Label" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+text = "计时器"
+horizontal_alignment = 1
+
+[node name="DrawTimerLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+text = "抽卡: 3.2秒"
+
+[node name="EnergyTimerLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+text = "回蓝: 1.8秒"
+
+[node name="FatigueLabel" type="Label" parent="CharacterInfoContainer/DeckInfoContainer"]
+layout_mode = 2
+text = "疲劳: 0层"
+
+[node name="StatusEffectsContainer" type="VBoxContainer" parent="CharacterInfoContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusTitle" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer"]
+layout_mode = 2
+text = "状态效果"
+horizontal_alignment = 1
+
+[node name="StatusList" type="VBoxContainer" parent="CharacterInfoContainer/StatusEffectsContainer"]
+layout_mode = 2
+
+[node name="StatusItem1" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer/StatusList"]
+layout_mode = 2
+text = "• 无状态效果"
+
+[node name="StatusItem2" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer/StatusList"]
+layout_mode = 2
+text = "• 无状态效果"
+
+[node name="StatusItem3" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer/StatusList"]
+layout_mode = 2
+text = "• 无状态效果"
+
+[node name="StatusItem4" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer/StatusList"]
+layout_mode = 2
+text = "• 无状态效果"
+
+[node name="StatusItem5" type="Label" parent="CharacterInfoContainer/StatusEffectsContainer/StatusList"]
+layout_mode = 2
+text = "• 无状态效果"

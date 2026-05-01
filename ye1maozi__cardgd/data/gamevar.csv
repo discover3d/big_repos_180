@@ -1,0 +1,47 @@
+# gamevar.csv - 游戏变量配置文件
+name,type,value,desc
+# 战斗系统基础配置
+standard_battle_duration,float,300.0,标准对局时长(秒)
+energy_to_damage_ratio,float,3.0,能量转化率(1能量=3伤害)
+standard_max_hp,int,180,标准最大生命值
+energy_recovery_interval,float,5.0,能量恢复间隔(秒/点)
+draw_card_interval,float,10.0,抽卡间隔(秒/张)
+average_card_cost,float,2.0,平均卡牌费用
+max_hand_size,int,10,最大手牌数量
+initial_hand_size,int,2,初始手牌数量
+max_energy,int,10,最大能量值
+initial_energy,int,10,初始能量值
+
+# 品质修正系数
+curse_quality_modifier,float,0.0,诅咒品质修正系数
+common_quality_modifier,float,0.0,普通品质修正系数
+rare_quality_modifier,float,0.1,稀有品质修正系数
+epic_quality_modifier,float,0.2,史诗品质修正系数
+legendary_quality_modifier,float,0.3,传说品质修正系数
+
+# 费用标准伤害
+cost_0_damage,int,0,0费标准伤害
+cost_1_damage,int,2,1费标准伤害
+cost_2_damage,int,6,2费标准伤害
+cost_3_damage,int,10,3费标准伤害
+cost_4_damage,int,14,4费标准伤害
+cost_5_damage,int,18,5费标准伤害
+
+# 战斗机制配置
+fatigue_damage,int,1,疲劳伤害
+max_fatigue_stacks,int,10,最大疲劳层数
+armor_decay_rate,float,0.1,护甲衰减率
+stealth_duration,float,10.0,潜行持续时间
+burn_duration,float,10.0,燃烧持续时间
+poison_decay_rate,float,1.0,中毒衰减率
+
+# 效果系统配置
+max_effect_stacks,int,99,最大效果层数
+effect_priority_high,int,3,高优先级效果
+effect_priority_medium,int,2,中优先级效果
+effect_priority_low,int,1,低优先级效果
+
+# 卡牌系统配置
+max_deck_size,int,50,最大牌堆大小
+min_deck_size,int,10,最小牌堆大小
+shuffle_fatigue_threshold,int,3,洗牌疲劳阈值 

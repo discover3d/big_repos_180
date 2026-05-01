@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://csshd5m03asy8"]
+
+[ext_resource type="Script" uid="uid://ionllicjb3mc" path="res://scripts/ui/BattleInfoPanelUI.gd" id="1_battle_info"]
+
+[node name="BattleInfoPanel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle_info")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LogTitle" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "战斗日志"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="BattleLog" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+text = "[color=green]战斗开始[/color]
+[color=blue]等待战斗数据...[/color]"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ActionButtonsContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="VBoxContainer/ActionButtonsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "结束回合"
+
+[node name="ConcedeButton" type="Button" parent="VBoxContainer/ActionButtonsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "投降"

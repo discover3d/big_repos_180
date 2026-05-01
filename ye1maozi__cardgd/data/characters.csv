@@ -1,0 +1,5 @@
+# characters.csv - 角色配置文件
+id,name,class,archetype,description,max_hp,hp_percent,hp_recovery,max_energy,energy_percent,energy_recovery,attack,defense,energy_cost_reduction,extra_draw_chance,initial_hand,hand_limit,draw_interval,armor,special_ability
+1,武器战,warrior,weapon,武器战士，擅长使用各种武器进行攻击,180,100,0,10,100,5,0,0,0,0,2,10,10,0,所有带打击名称的卡牌的基础伤害增加2点
+2,防战,warrior,defense,防御战士，擅长防御和护甲,200,100,0,8,100,5,0,2,0,0,2,10,10,0,进入防御姿态时获得额外护甲
+3,狂暴战,warrior,berserker,狂暴战士，越战越勇,160,100,0,12,100,5,2,0,0,0,2,10,10,0,生命值越低攻击力越高 

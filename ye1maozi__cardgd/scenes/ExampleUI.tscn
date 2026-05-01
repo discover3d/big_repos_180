@@ -1,0 +1,98 @@
+[gd_scene load_steps=2 format=3 uid="uid://cv4yhck3ixx3i"]
+
+[ext_resource type="Script" uid="uid://8my12asi6b5q" path="res://scripts/ui/Example.gd" id="1_2x0v4"]
+
+[node name="ExampleUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2x0v4")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+text = "UI框架示例"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TestCardButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试卡牌UI"
+
+[node name="TestBattleButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试战斗UI"
+
+[node name="TestResourceButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试资源管理"
+
+[node name="TestAudioButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试音频管理"
+
+[node name="TestModularBattleButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试模块化战斗UI"
+
+[node name="TestIndividualComponentsButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试单个组件"
+
+[node name="TestBattleInfoButton" type="Button" parent="ButtonContainer"]
+layout_mode = 2
+text = "测试战斗信息面板"
+
+[node name="LogContainer" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LogLabel" type="RichTextLabel" parent="LogContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "日志输出区域"
+scroll_following = true

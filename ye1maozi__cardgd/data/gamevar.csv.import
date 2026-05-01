@@ -1,0 +1,15 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cwwty0aji3x4a"
+valid=false
+
+[deps]
+
+source_file="res://data/gamevar.csv"
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,134 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://core/Room.tscn" type="PackedScene" id=1]
+[ext_resource path="res://core/Door.tscn" type="PackedScene" id=2]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 16, 8 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 13, 144 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 10, 53 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 10, 37 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 26.5, 10 )
+
+[sub_resource type="RectangleShape2D" id=6]
+extents = Vector2( 60, 10 )
+
+[node name="Room" instance=ExtResource( 1 )]
+boss_room = true
+num_enemies_to_spawn = 1
+
+[node name="TileMap" parent="." index="0"]
+tile_data = PoolIntArray( 6, 0, 262148, 7, 0, 393218, 8, 0, 393218, 9, 6, 0, 10, 5, 0, 11, 5, 0, 12, 7, 0, 13, 0, 393218, 14, 0, 393218, 15, 0, 262147, 65540, 0, 262148, 65541, 0, 393217, 65542, 0, 458757, 65543, 0, 262150, 65544, 0, 262150, 65545, 0, 262150, 65546, 5, 0, 65547, 5, 0, 65548, 0, 262150, 65549, 0, 262150, 65550, 0, 262150, 65551, 0, 458753, 65552, 0, 393217, 65553, 0, 262147, 131075, 0, 262148, 131076, 0, 458757, 131077, 0, 262150, 131078, 0, 262150, 131079, 0, 65539, 131080, 0, 65539, 131081, 0, 65539, 131082, 0, 65539, 131083, 0, 65539, 131084, 0, 65539, 131085, 0, 65539, 131086, 0, 65539, 131087, 0, 262150, 131088, 0, 262150, 131089, 0, 458753, 131090, 0, 262147, 196611, 0, 327684, 196612, 0, 262150, 196613, 0, 65539, 196614, 0, 65539, 196615, 0, 65539, 196616, 0, 65539, 196617, 0, 65539, 196618, 0, 65539, 196619, 0, 65539, 196620, 0, 65539, 196621, 0, 65539, 196622, 0, 65539, 196623, 0, 65539, 196624, 0, 65539, 196625, 0, 262150, 196626, 0, 327683, 262146, 0, 262148, 262147, 0, 458757, 262148, 0, 65539, 262149, 0, 65539, 262150, 0, 65539, 262151, 0, 65539, 262152, 0, 65539, 262153, 0, 65539, 262154, 0, 65539, 262155, 0, 65539, 262156, 0, 65539, 262157, 0, 65539, 262158, 0, 65539, 262159, 0, 65539, 262160, 0, 65539, 262161, 0, 65539, 262162, 0, 458753, 262163, 0, 262147, 327682, 0, 327684, 327683, 0, 262150, 327684, 0, 65539, 327685, 0, 65539, 327686, 0, 65539, 327687, 0, 65539, 327688, 0, 65539, 327689, 0, 65539, 327690, 0, 65539, 327691, 0, 65539, 327692, 0, 65539, 327693, 0, 65539, 327694, 0, 65539, 327695, 0, 65539, 327696, 0, 65539, 327697, 0, 65539, 327698, 0, 262150, 327699, 0, 327683, 393217, 0, 262148, 393218, 0, 458757, 393219, 5, 0, 393220, 0, 65539, 393221, 0, 65539, 393222, 0, 65539, 393223, 0, 65539, 393224, 0, 65539, 393225, 0, 65539, 393226, 0, 65539, 393227, 0, 65539, 393228, 0, 65539, 393229, 0, 65539, 393230, 0, 65539, 393231, 0, 65538, 393232, 0, 65539, 393233, 0, 65539, 393234, 5, 0, 393235, 0, 458753, 393236, 0, 262147, 458753, 0, 327684, 458754, 0, 262150, 458755, 0, 65539, 458756, 0, 65539, 458757, 0, 65539, 458758, 0, 65539, 458759, 0, 65539, 458760, 0, 65539, 458761, 0, 65539, 458762, 0, 65539, 458763, 0, 65539, 458764, 0, 65539, 458765, 0, 65539, 458766, 0, 65539, 458767, 0, 65539, 458768, 0, 65539, 458769, 0, 65539, 458770, 0, 65539, 458771, 0, 262150, 458772, 0, 327683, 524289, 0, 327684, 524290, 5, 0, 524291, 0, 65539, 524292, 0, 65539, 524293, 0, 65539, 524294, 0, 65539, 524295, 0, 65539, 524296, 0, 65539, 524297, 0, 65539, 524298, 0, 65539, 524299, 0, 65539, 524300, 0, 65539, 524301, 0, 65539, 524302, 0, 65539, 524303, 0, 65539, 524304, 0, 65539, 524305, 0, 65539, 524306, 0, 65539, 524307, 0, 65539, 524308, 0, 327683, 589825, 0, 327684, 589826, 5, 0, 589827, 0, 65539, 589828, 0, 65539, 589829, 0, 65539, 589830, 0, 65539, 589831, 0, 65539, 589832, 0, 65539, 589833, 0, 65538, 589834, 0, 65539, 589835, 0, 65539, 589836, 0, 65539, 589837, 0, 65539, 589838, 0, 65539, 589839, 0, 65539, 589840, 0, 65539, 589841, 0, 65539, 589842, 0, 65539, 589843, 5, 0, 589844, 0, 327683, 655361, 0, 327684, 655362, 5, 0, 655363, 0, 65539, 655364, 0, 65539, 655365, 0, 65539, 655366, 0, 65539, 655367, 0, 65539, 655368, 0, 65539, 655369, 0, 65539, 655370, 0, 65539, 655371, 0, 65539, 655372, 0, 65539, 655373, 0, 65539, 655374, 0, 65539, 655375, 0, 65539, 655376, 0, 65539, 655377, 0, 65539, 655378, 0, 65539, 655379, 5, 0, 655380, 0, 327683, 720898, 0, 327684, 720899, 0, 65539, 720900, 0, 65539, 720901, 0, 65539, 720902, 0, 65539, 720903, 0, 65539, 720904, 0, 65539, 720905, 0, 65539, 720906, 0, 65539, 720907, 0, 65539, 720908, 0, 65539, 720909, 0, 65539, 720910, 0, 65539, 720911, 0, 65539, 720912, 0, 65539, 720913, 0, 65539, 720914, 0, 65539, 720915, 0, 327683, 786434, 0, 327684, 786435, 0, 65539, 786436, 0, 65539, 786437, 0, 65539, 786438, 0, 65539, 786439, 0, 65539, 786440, 0, 65539, 786441, 0, 65539, 786442, 0, 65539, 786443, 0, 65539, 786444, 0, 65539, 786445, 0, 65539, 786446, 0, 65539, 786447, 0, 65539, 786448, 0, 65539, 786449, 0, 65539, 786450, 0, 65539, 786451, 0, 327683, 851971, 0, 327684, 851972, 0, 65539, 851973, 0, 65539, 851974, 0, 65539, 851975, 0, 65539, 851976, 0, 65539, 851977, 0, 65539, 851978, 0, 65539, 851979, 0, 65539, 851980, 0, 65539, 851981, 0, 65539, 851982, 0, 65539, 851983, 0, 65539, 851984, 0, 65539, 851985, 0, 65539, 851986, 0, 327683, 917507, 0, 327684, 917508, 0, 65539, 917509, 0, 65539, 917510, 0, 65539, 917511, 0, 65539, 917512, 0, 65539, 917513, 0, 65539, 917514, 0, 65539, 917515, 0, 65539, 917516, 0, 65539, 917517, 0, 65539, 917518, 0, 65539, 917519, 0, 65539, 917520, 0, 65539, 917521, 0, 65539, 917522, 0, 327683, 983044, 0, 327684, 983045, 0, 65539, 983046, 0, 65539, 983047, 0, 65539, 983048, 0, 65539, 983049, 0, 65539, 983050, 0, 65539, 983051, 0, 65539, 983052, 0, 65539, 983053, 0, 65539, 983054, 0, 65539, 983055, 0, 65539, 983056, 0, 65539, 983057, 0, 327683, 1048581, 0, 327684, 1048582, 0, 65539, 1048583, 0, 65539, 1048584, 0, 65539, 1048585, 0, 65539, 1048586, 0, 65539, 1048587, 0, 65539, 1048588, 0, 65539, 1048589, 0, 65539, 1048590, 0, 65539, 1048591, 0, 65539, 1048592, 0, 327683, 1114119, 0, 327684, 1114120, 0, 65539, 1114121, 0, 65539, 1114122, 0, 65539, 1114123, 0, 65539, 1114124, 0, 65539, 1114125, 0, 65539, 1114126, 0, 327683, 1179657, 0, 327684, 1179658, 0, 65539, 1179659, 0, 65539, 1179660, 0, 327683 )
+
+[node name="TileMap1" parent="." index="1"]
+tile_data = PoolIntArray( 196612, 0, 4, 196613, 0, 1, 196624, 0, 1, 196625, 0, 4, 327683, 0, 3, 327698, 0, 3, 458754, 0, 4, 458771, 0, 4, 983045, 0, 1, 983056, 0, 1 )
+
+[node name="TileMap2" parent="." index="2"]
+tile_data = PoolIntArray( 9, 0, 393218, 12, 0, 393218, 65545, 6, 0, 65548, 7, 0, 655362, 0, 393218, 655379, 0, 393218, 786435, 0, 393218, 786450, 0, 393218, 917508, 0, 393218, 917521, 0, 393218, 983045, 0, 393218, 983056, 0, 393218, 1048582, 0, 393218, 1048583, 0, 393218, 1048590, 0, 393218, 1048591, 0, 393218, 1114120, 0, 393218, 1114121, 0, 393218, 1114124, 0, 393218, 1114125, 0, 393218 )
+
+[node name="Position2D" type="Position2D" parent="Entrance" index="0"]
+position = Vector2( 168, 296 )
+
+[node name="Position2D2" type="Position2D" parent="Entrance" index="1"]
+position = Vector2( 184, 296 )
+
+[node name="Door" parent="Doors" index="0" instance=ExtResource( 2 )]
+position = Vector2( 176, 16 )
+
+[node name="Position2D" type="Position2D" parent="EnemyPositions" index="0"]
+position = Vector2( 176, 96 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetecter" index="0"]
+position = Vector2( 176, 280 )
+shape = SubResource( 1 )
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="8"]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0"]
+position = Vector2( 336, 144 )
+shape = SubResource( 2 )
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" index="1"]
+position = Vector2( 13, 144 )
+shape = SubResource( 2 )
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" index="2"]
+position = Vector2( 32, 48 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" index="3"]
+position = Vector2( 32, 232 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" index="4"]
+position = Vector2( 320, 48 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" index="5"]
+position = Vector2( 320, 232 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" index="6"]
+position = Vector2( 48, 34 )
+shape = SubResource( 4 )
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" index="7"]
+position = Vector2( 304, 34 )
+shape = SubResource( 4 )
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" index="8"]
+position = Vector2( 48, 240 )
+shape = SubResource( 4 )
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" index="9"]
+position = Vector2( 304, 240 )
+shape = SubResource( 4 )
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" index="10"]
+position = Vector2( 82.5, 16 )
+shape = SubResource( 5 )
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="StaticBody2D" index="11"]
+position = Vector2( 272, 16 )
+shape = SubResource( 5 )
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="StaticBody2D" index="12"]
+position = Vector2( 64, 264 )
+shape = SubResource( 5 )
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="StaticBody2D" index="13"]
+position = Vector2( 288, 264 )
+shape = SubResource( 5 )
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="StaticBody2D" index="14"]
+position = Vector2( 96, 0 )
+shape = SubResource( 6 )
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="StaticBody2D" index="15"]
+position = Vector2( 256, 0 )
+shape = SubResource( 6 )
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="StaticBody2D" index="16"]
+position = Vector2( 64, 280 )
+shape = SubResource( 6 )
+
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="StaticBody2D" index="17"]
+position = Vector2( 96, 296 )
+shape = SubResource( 6 )
+
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="StaticBody2D" index="18"]
+position = Vector2( 288, 280 )
+shape = SubResource( 6 )
+
+[node name="CollisionShape2D20" type="CollisionShape2D" parent="StaticBody2D" index="19"]
+position = Vector2( 256, 296 )
+shape = SubResource( 6 )
